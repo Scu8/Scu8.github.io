@@ -1,0 +1,774 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<title>RACING — Ferrari</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	<style>
+		:root {
+			--red: #CC0000;
+			--red-bright: #FF1A1A;
+			--red-deep: #8B0000;
+			--red-glow: rgba(204,0,0,0.5);
+			--black: #080808;
+			--dark: #111111;
+			--charcoal: #181818;
+			--gray-dark: #222222;
+			--white: #F4EFE8;
+			--gold: #C9A84C;
+			--font-display: 'Bebas Neue', sans-serif;
+			--font-cond: 'Barlow Condensed', sans-serif;
+			--font-body: 'Barlow', sans-serif;
+			--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		/* ── HERO ── */
+		.racing-hero {
+			position: relative;
+			height: 100vh;
+			min-height: 600px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			background: var(--black);
+		}
+		.racing-hero-bg {
+			position: absolute;
+			inset: 0;
+			background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80') center/cover no-repeat;
+			filter: brightness(0.3) saturate(1.3);
+			transform: scale(1.05);
+			animation: heroZoom 16s ease-in-out infinite alternate;
+		}
+		@keyframes heroZoom {
+			from { transform: scale(1.05); }
+			to   { transform: scale(1.13); }
+		}
+		.racing-hero::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(135deg, rgba(204,0,0,0.15) 0%, transparent 50%, rgba(0,0,0,0.8) 100%);
+			z-index: 1;
+		}
+		.racing-hero::after {
+			content: '';
+			position: absolute;
+			bottom: 0; left: 0; right: 0;
+			height: 40%;
+			background: linear-gradient(to top, var(--black), transparent);
+			z-index: 1;
+		}
+		.racing-hero .scan-line {
+			position: absolute;
+			left: 0; top: 0;
+			width: 100%; height: 3px;
+			background: linear-gradient(90deg, transparent, var(--red), transparent);
+			box-shadow: 0 0 24px var(--red);
+			z-index: 10;
+			animation: scanLine 5s ease-in-out infinite;
+		}
+		@keyframes scanLine {
+			0%   { top: 0%;   opacity: 0; }
+			10%  { opacity: 1; }
+			90%  { opacity: 1; }
+			100% { top: 100%; opacity: 0; }
+		}
+		.racing-hero-content {
+			position: relative;
+			z-index: 5;
+			text-align: center;
+			padding: 0 40px;
+		}
+		.racing-hero-label {
+			font-family: var(--font-cond);
+			font-size: 0.65rem;
+			letter-spacing: 0.6em;
+			text-transform: uppercase;
+			color: var(--red);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 16px;
+			margin-bottom: 20px;
+		}
+		.racing-hero-label::before,
+		.racing-hero-label::after {
+			content: '';
+			width: 40px; height: 1.5px;
+			background: var(--red);
+			box-shadow: 0 0 8px var(--red-glow);
+		}
+		.racing-hero h1 {
+			font-family: var(--font-display);
+			font-size: clamp(5rem, 14vw, 11rem);
+			line-height: 0.85;
+			color: var(--white);
+			letter-spacing: 0.06em;
+			text-shadow: 0 0 80px rgba(204,0,0,0.4);
+			margin: 0 0 24px 0;
+		}
+		.racing-hero h1 span { color: var(--red); }
+		.racing-hero-sub {
+			font-family: var(--font-cond);
+			font-size: 1rem;
+			letter-spacing: 0.3em;
+			color: rgba(255,255,255,0.4);
+			text-transform: uppercase;
+			margin-bottom: 40px;
+		}
+		.racing-hero-btns {
+			display: flex;
+			gap: 16px;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+		.hero-btn {
+			font-family: var(--font-cond);
+			font-size: 0.72rem;
+			font-weight: 700;
+			letter-spacing: 0.3em;
+			text-transform: uppercase;
+			padding: 14px 36px;
+			cursor: pointer;
+			transition: all 0.3s;
+			text-decoration: none;
+			display: inline-block;
+		}
+		.hero-btn-primary {
+			background: var(--red);
+			color: #fff;
+			border: none;
+			clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+			box-shadow: 0 4px 30px rgba(204,0,0,0.4);
+		}
+		.hero-btn-primary:hover {
+			background: var(--red-bright);
+			box-shadow: 0 8px 40px rgba(204,0,0,0.7);
+			transform: translateY(-2px);
+			color: #fff;
+		}
+		.hero-btn-outline {
+			background: transparent;
+			color: rgba(255,255,255,0.7);
+			border: 1px solid rgba(255,255,255,0.2);
+		}
+		.hero-btn-outline:hover {
+			border-color: var(--red);
+			color: var(--red);
+		}
+
+		/* ── STATS BAR ── */
+		.racing-stats {
+			background: var(--red);
+			display: grid;
+			grid-template-columns: repeat(5, 1fr);
+		}
+		.racing-stat {
+			padding: 22px 16px;
+			text-align: center;
+			border-right: 1px solid rgba(255,255,255,0.15);
+		}
+		.racing-stat:last-child { border-right: none; }
+		.racing-stat-num {
+			font-family: var(--font-display);
+			font-size: 2.2rem;
+			color: #fff;
+			line-height: 1;
+			display: block;
+		}
+		.racing-stat-label {
+			font-family: var(--font-cond);
+			font-size: 0.58rem;
+			letter-spacing: 0.28em;
+			text-transform: uppercase;
+			color: rgba(255,255,255,0.6);
+			display: block;
+			margin-top: 4px;
+		}
+
+		/* ── SECTION SHARED ── */
+		.section-header { margin-bottom: 50px; }
+		.s-label {
+			font-family: var(--font-cond);
+			font-size: 0.62rem;
+			letter-spacing: 0.5em;
+			text-transform: uppercase;
+			color: var(--red);
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			margin-bottom: 12px;
+		}
+		.s-label::before {
+			content: '';
+			width: 28px; height: 1.5px;
+			background: var(--red);
+			box-shadow: 0 0 6px var(--red-glow);
+		}
+		.section-header h2 {
+			font-family: var(--font-display);
+			font-size: clamp(2.2rem, 4vw, 3.8rem);
+			color: var(--white);
+			letter-spacing: 0.06em;
+			line-height: 1;
+		}
+		.section-header p {
+			font-family: var(--font-body);
+			font-size: 0.9rem;
+			color: rgba(255,255,255,0.45);
+			margin-top: 10px;
+			line-height: 1.8;
+			max-width: 600px;
+		}
+
+		/* ── F1 SECTION ── */
+		.racing-f1 { background: var(--dark); padding: 80px 60px; }
+		.f1-grid {
+			display: grid;
+			grid-template-columns: 1.2fr 1fr;
+			gap: 50px;
+			align-items: center;
+		}
+		.f1-main-img { position: relative; overflow: hidden; }
+		.f1-main-img img {
+			width: 100%; height: 420px; object-fit: cover; display: block;
+			filter: saturate(0.85) brightness(0.9);
+			transition: transform 0.8s var(--ease-out), filter 0.5s;
+		}
+		.f1-main-img:hover img { transform: scale(1.04); filter: saturate(1.1) brightness(1); }
+		.f1-main-img::after {
+			content: '';
+			position: absolute; inset: 0;
+			border-left: 4px solid var(--red);
+			pointer-events: none;
+			box-shadow: inset 4px 0 20px rgba(204,0,0,0.3);
+		}
+		.f1-badge {
+			position: absolute; top: 20px; right: 20px;
+			background: var(--red);
+			font-family: var(--font-display);
+			font-size: 0.7rem; letter-spacing: 0.3em; color: #fff;
+			padding: 8px 16px; z-index: 2;
+		}
+		.f1-info h3 {
+			font-family: var(--font-display);
+			font-size: clamp(1.8rem, 3vw, 2.8rem);
+			color: var(--white); letter-spacing: 0.05em;
+			margin-bottom: 16px; line-height: 1;
+		}
+		.f1-info h3 span { color: var(--red); }
+		.f1-info p {
+			font-family: var(--font-body);
+			font-size: 0.9rem; line-height: 1.9;
+			color: rgba(255,255,255,0.5);
+			border-left: 2px solid rgba(204,0,0,0.3);
+			padding-left: 16px; margin-bottom: 14px;
+		}
+		.f1-drivers {
+			display: grid; grid-template-columns: 1fr 1fr;
+			gap: 12px; margin-top: 28px;
+		}
+		.driver-card {
+			background: var(--gray-dark); padding: 18px;
+			border-top: 2px solid transparent;
+			transition: border-color 0.3s, transform 0.3s;
+			position: relative; overflow: hidden;
+		}
+		.driver-card::before {
+			content: ''; position: absolute; inset: 0;
+			background: linear-gradient(135deg, rgba(204,0,0,0.05), transparent);
+			opacity: 0; transition: opacity 0.3s;
+		}
+		.driver-card:hover { border-color: var(--red); transform: translateY(-3px); }
+		.driver-card:hover::before { opacity: 1; }
+		.driver-num {
+			font-family: var(--font-display); font-size: 2rem;
+			color: rgba(204,0,0,0.25); line-height: 1; display: block;
+			transition: color 0.3s;
+		}
+		.driver-card:hover .driver-num { color: rgba(204,0,0,0.5); }
+		.driver-name {
+			font-family: var(--font-cond); font-size: 1rem; font-weight: 700;
+			letter-spacing: 0.1em; text-transform: uppercase;
+			color: var(--white); display: block;
+		}
+		.driver-country {
+			font-family: var(--font-cond); font-size: 0.65rem;
+			letter-spacing: 0.2em; text-transform: uppercase;
+			color: rgba(255,255,255,0.35);
+		}
+
+		/* ── MOTORSPORT CATEGORIES ── */
+		.racing-categories {
+			background: var(--charcoal); padding: 80px 60px;
+			border-top: 3px solid var(--red);
+			position: relative; overflow: hidden;
+		}
+		.racing-categories::before {
+			content: 'RACE';
+			position: absolute; right: -10px; bottom: -20px;
+			font-family: var(--font-display); font-size: 18vw;
+			color: rgba(204,0,0,0.03); pointer-events: none; line-height: 1;
+		}
+		.categories-grid {
+			display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+		}
+		.cat-card { position: relative; overflow: hidden; height: 380px; }
+		.cat-card-bg {
+			position: absolute; inset: 0;
+			background-size: cover; background-position: center;
+			filter: brightness(0.35) saturate(1.1);
+			transition: transform 0.8s var(--ease-out), filter 0.5s;
+		}
+		.cat-card:hover .cat-card-bg { transform: scale(1.08); filter: brightness(0.5) saturate(1.3); }
+		.cat-card-overlay {
+			position: absolute; inset: 0;
+			background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.1) 60%, transparent 100%);
+			display: flex; flex-direction: column; justify-content: flex-end;
+			padding: 36px 30px; transition: background 0.4s;
+		}
+		.cat-card:hover .cat-card-overlay {
+			background: linear-gradient(to top, rgba(8,8,8,0.98) 0%, rgba(8,8,8,0.4) 70%, rgba(204,0,0,0.06) 100%);
+		}
+		.cat-icon {
+			font-family: var(--font-display); font-size: 3.5rem;
+			color: rgba(204,0,0,0.2); line-height: 1; margin-bottom: -10px;
+			transition: color 0.3s;
+		}
+		.cat-card:hover .cat-icon { color: rgba(204,0,0,0.5); }
+		.cat-title {
+			font-family: var(--font-display); font-size: 2rem;
+			color: var(--white); letter-spacing: 0.08em; display: block;
+			margin-bottom: 8px; position: relative; padding-bottom: 12px;
+		}
+		.cat-title::after {
+			content: ''; position: absolute; bottom: 0; left: 0;
+			width: 0; height: 2px; background: var(--red);
+			box-shadow: 0 0 8px var(--red-glow);
+			transition: width 0.5s var(--ease-out);
+		}
+		.cat-card:hover .cat-title::after { width: 50px; }
+		.cat-desc {
+			font-family: var(--font-body); font-size: 0.83rem; line-height: 1.8;
+			color: rgba(255,255,255,0.5); max-height: 0; overflow: hidden;
+			transition: max-height 0.5s var(--ease-out), opacity 0.4s; opacity: 0;
+		}
+		.cat-card:hover .cat-desc { max-height: 150px; opacity: 1; }
+		.cat-tag {
+			position: absolute; top: 20px; left: 20px;
+			font-family: var(--font-cond); font-size: 0.58rem;
+			letter-spacing: 0.3em; text-transform: uppercase;
+			color: #fff; background: var(--red);
+			padding: 6px 14px; box-shadow: 0 4px 16px rgba(204,0,0,0.4);
+		}
+
+		/* ── SEASON HIGHLIGHTS ── */
+		.racing-highlights {
+			background: var(--dark); padding: 80px 60px;
+			border-top: 1px solid #1a1a1a;
+		}
+		.highlights-grid {
+			display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px;
+		}
+		.highlight-card { position: relative; overflow: hidden; background: var(--gray-dark); }
+		.highlight-card.big { grid-row: span 2; }
+		.highlight-img {
+			width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block;
+			filter: saturate(0.75) brightness(0.8);
+			transition: transform 0.7s var(--ease-out), filter 0.5s;
+		}
+		.highlight-card.big .highlight-img { min-height: 460px; }
+		.highlight-card:hover .highlight-img { transform: scale(1.06); filter: saturate(1.1) brightness(0.9); }
+		.highlight-overlay {
+			position: absolute; inset: 0;
+			background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, transparent 55%);
+			display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
+		}
+		.highlight-cat {
+			font-family: var(--font-cond); font-size: 0.58rem;
+			letter-spacing: 0.3em; text-transform: uppercase;
+			color: var(--red); margin-bottom: 6px; display: block;
+		}
+		.highlight-title {
+			font-family: var(--font-cond); font-size: 1.15rem; font-weight: 700;
+			letter-spacing: 0.08em; text-transform: uppercase;
+			color: var(--white); display: block; margin-bottom: 6px;
+			transition: color 0.3s;
+		}
+		.highlight-card:hover .highlight-title { color: var(--red); }
+		.highlight-desc {
+			font-family: var(--font-body); font-size: 0.8rem;
+			color: rgba(255,255,255,0.45); line-height: 1.7; display: none;
+		}
+		.highlight-card.big .highlight-desc { display: block; }
+
+		/* ── LE MANS SECTION ── */
+		.racing-lemans {
+			background: var(--black); padding: 80px 60px;
+			border-top: 3px solid var(--red);
+			display: grid; grid-template-columns: 1fr 1.2fr;
+			gap: 60px; align-items: center;
+		}
+		.lemans-text h2 {
+			font-family: var(--font-display);
+			font-size: clamp(2.5rem, 4vw, 4rem);
+			color: var(--white); letter-spacing: 0.05em;
+			line-height: 0.95; margin-bottom: 20px;
+		}
+		.lemans-text h2 span { color: var(--red); }
+		.lemans-text p {
+			font-family: var(--font-body); font-size: 0.9rem; line-height: 1.9;
+			color: rgba(255,255,255,0.5);
+			border-left: 3px solid var(--red); padding-left: 18px; margin-bottom: 14px;
+		}
+		.lemans-wins { display: flex; gap: 30px; margin-top: 30px; }
+		.lemans-win-stat { text-align: center; }
+		.lemans-win-stat span:first-child {
+			font-family: var(--font-display); font-size: 3.5rem;
+			color: var(--red); display: block; line-height: 1;
+			text-shadow: 0 0 20px var(--red-glow);
+		}
+		.lemans-win-stat span:last-child {
+			font-family: var(--font-cond); font-size: 0.6rem;
+			letter-spacing: 0.3em; text-transform: uppercase;
+			color: rgba(255,255,255,0.35);
+		}
+		.lemans-img { position: relative; overflow: hidden; }
+		.lemans-img img {
+			width: 100%; height: 400px; object-fit: cover; display: block;
+			filter: saturate(0.8) brightness(0.85);
+			transition: transform 0.8s var(--ease-out), filter 0.5s;
+		}
+		.lemans-img:hover img { transform: scale(1.05); filter: saturate(1.1) brightness(1); }
+		.lemans-img::before {
+			content: ''; position: absolute; inset: 0;
+			border: 3px solid var(--red); z-index: 2;
+			pointer-events: none; opacity: 0; transition: opacity 0.4s;
+		}
+		.lemans-img:hover::before { opacity: 1; }
+
+		/* ── QUOTE ── */
+		.racing-quote {
+			background: var(--red); padding: 55px 60px;
+			text-align: center; position: relative; overflow: hidden;
+		}
+		.racing-quote::before {
+			content: '\201C'; position: absolute; left: 40px; top: 0;
+			font-size: 10rem; color: rgba(255,255,255,0.07);
+			font-family: serif; line-height: 1;
+		}
+		.racing-quote blockquote {
+			font-family: var(--font-display);
+			font-size: clamp(1.6rem, 3vw, 2.8rem);
+			letter-spacing: 0.05em; color: #fff;
+			max-width: 850px; margin: 0 auto 14px; line-height: 1.2;
+			position: relative; z-index: 1;
+		}
+		.racing-quote cite {
+			font-family: var(--font-cond); font-size: 0.72rem;
+			letter-spacing: 0.4em; text-transform: uppercase;
+			color: rgba(255,255,255,0.55); font-style: normal;
+		}
+
+		/* ── FOOTER PHOTO GRID FIX ── */
+		#footer .row.gtr-25 {
+			display: grid !important;
+			grid-template-columns: 1fr 1fr !important;
+			gap: 5px !important;
+			width: 100% !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			float: none !important;
+		}
+		#footer .row.gtr-25 > .col-6 {
+			width: 100% !important;
+			max-width: 100% !important;
+			padding: 0 !important;
+			float: none !important;
+		}
+		#footer .row.gtr-25 .image.fit {
+			display: block !important;
+			width: 100% !important;
+			margin: 0 !important;
+			overflow: hidden;
+			position: relative;
+		}
+		#footer .row.gtr-25 .image.fit img {
+			width: 100% !important;
+			height: 68px !important;
+			object-fit: cover !important;
+			display: block !important;
+			filter: saturate(0.7) brightness(0.8);
+			transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), filter 0.4s ease;
+		}
+		#footer .row.gtr-25 .image.fit:hover img {
+			transform: scale(1.1);
+			filter: saturate(1.1) brightness(1);
+		}
+		#footer .row.gtr-25 .image.fit::after {
+			content: ''; position: absolute; inset: 0;
+			border: 2px solid transparent;
+			transition: border-color 0.2s ease;
+			pointer-events: none;
+		}
+		#footer .row.gtr-25 .image.fit:hover::after { border-color: #CC0000; }
+
+		/* ── RESPONSIVE ── */
+		@media screen and (max-width: 1024px) {
+			.racing-stats { grid-template-columns: repeat(3, 1fr); }
+			.f1-grid { grid-template-columns: 1fr; }
+			.racing-lemans { grid-template-columns: 1fr; padding: 50px 30px; }
+		}
+		@media screen and (max-width: 768px) {
+			.racing-hero h1 { font-size: clamp(3.5rem, 16vw, 6rem); }
+			.racing-f1, .racing-categories, .racing-highlights { padding: 50px 24px; }
+			.categories-grid { grid-template-columns: 1fr; }
+			.highlights-grid { grid-template-columns: 1fr; }
+			.highlight-card.big { grid-row: span 1; }
+			.highlight-card.big .highlight-img { min-height: 300px; }
+			.racing-stats { grid-template-columns: repeat(3, 1fr); }
+			.f1-drivers { grid-template-columns: 1fr; }
+			.lemans-wins { gap: 20px; }
+			.racing-quote { padding: 40px 24px; }
+		}
+	</style>
+</head>
+<body class="no-sidebar is-preload">
+<div id="page-wrapper">
+
+	<div id="header">
+		<div class="inner">
+			<header>
+				<h1><a href="index.html" id="logo">Ferrari</a></h1>
+			</header>
+		</div>
+		<nav id="nav">
+			<ul>
+				<li><a href="index.html">HOME</a></li>
+				<li><a href="RACING.html">RACING</a></li>
+				<li><a href="SPORTSCARS.html">SPORTS CARS</a></li>
+				<li><a href="EXPERIENCES.html">EXPERIENCES</a></li>
+				<li><a href="History.html">HISTORY</a></li>
+			</ul>
+		</nav>
+	</div>
+
+	<section class="racing-hero">
+		<div class="racing-hero-bg"></div>
+		<div class="scan-line"></div>
+		<div class="racing-hero-content">
+			<div class="racing-hero-label">Scuderia Ferrari · Since 1929</div>
+			<h1>Built<br>To <span>Race</span></h1>
+			<p class="racing-hero-sub">Formula 1 · Le Mans · World Endurance Championship</p>
+			<div class="racing-hero-btns">
+				<a href="#f1" class="hero-btn hero-btn-primary">Formula 1</a>
+				<a href="#lemans" class="hero-btn hero-btn-outline">Le Mans &amp; WEC</a>
+			</div>
+		</div>
+	</section>
+
+	<div class="racing-stats">
+		<div class="racing-stat"><span class="racing-stat-num">242</span><span class="racing-stat-label">F1 Victories</span></div>
+		<div class="racing-stat"><span class="racing-stat-num">16</span><span class="racing-stat-label">Constructors Titles</span></div>
+		<div class="racing-stat"><span class="racing-stat-num">15</span><span class="racing-stat-label">Drivers Championships</span></div>
+		<div class="racing-stat"><span class="racing-stat-num">9</span><span class="racing-stat-label">Le Mans Wins</span></div>
+		<div class="racing-stat"><span class="racing-stat-num">95+</span><span class="racing-stat-label">Years of Racing</span></div>
+	</div>
+
+	<section class="racing-f1" id="f1">
+		<div class="section-header">
+			<div class="s-label">Formula 1</div>
+			<h2>SCUDERIA FERRARI</h2>
+			<p>The most successful constructor in Formula 1 history. Ferrari has competed in every single season since the World Championship began in 1950 — the only team that can claim that distinction.</p>
+		</div>
+		<div class="f1-grid">
+			<div class="f1-main-img">
+				<img src="images/f1 ferrari.jpg" alt="Ferrari F1" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80'">
+				<span class="f1-badge">2025/26 Season</span>
+			</div>
+			<div class="f1-info">
+				<h3>Hamilton &amp;<br><span>Leclerc</span></h3>
+				<p>The 2025 season marks a historic moment for Ferrari and Formula 1. Seven-time world champion Lewis Hamilton joins Charles Leclerc to form one of the most celebrated driver pairings in the sport's history.</p>
+				<p>Ferrari enters the season with renewed ambition, a reworked power unit, and a car designed to challenge for both championships. The Tifosi believe this is Ferrari's year.</p>
+				<div class="f1-drivers">
+					<div class="driver-card">
+						<span class="driver-num">16</span>
+						<span class="driver-name">Charles Leclerc</span>
+						<span class="driver-country">🇲🇨 Monaco</span>
+					</div>
+					<div class="driver-card">
+						<span class="driver-num">44</span>
+						<span class="driver-name">Lewis Hamilton</span>
+						<span class="driver-country">🇬🇧 United Kingdom</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<div class="racing-quote">
+		<blockquote>"Second place is just the first loser."</blockquote>
+		<cite>— Enzo Ferrari</cite>
+	</div>
+
+	<section class="racing-categories">
+		<div class="section-header">
+			<div class="s-label">Motorsport</div>
+			<h2>THREE ARENAS OF GLORY</h2>
+			<p>Ferrari doesn't just race in Formula 1. The prancing horse competes at the highest levels of motorsport across the globe.</p>
+		</div>
+		<div class="categories-grid">
+			<div class="cat-card">
+				<div class="cat-card-bg" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80')"></div>
+				<div class="cat-card-overlay">
+					<span class="cat-icon">F1</span>
+					<span class="cat-title">Formula 1</span>
+					<p class="cat-desc">The pinnacle of motorsport. Ferrari has competed since the very first championship in 1950, amassing 16 Constructors' titles and 15 Drivers' championships — more than any other team in history.</p>
+				</div>
+				<span class="cat-tag">Since 1950</span>
+			</div>
+			<div class="cat-card">
+				<div class="cat-card-bg" style="background-image: url('https://images.unsplash.com/photo-1617814076668-82873d1ca8e1?w=800&q=80')"></div>
+				<div class="cat-card-overlay">
+					<span class="cat-icon">24H</span>
+					<span class="cat-title">24 Hours of Le Mans</span>
+					<p class="cat-desc">Ferrari's greatest endurance conquest. Nine overall victories at the world's most prestigious race, including a triumphant return to the Hypercar class with the Ferrari 499P in 2023 and 2024.</p>
+				</div>
+				<span class="cat-tag">9 Wins</span>
+			</div>
+			<div class="cat-card">
+				<div class="cat-card-bg" style="background-image: url('https://images.unsplash.com/photo-1541348263662-e068662d82af?w=800&q=80')"></div>
+				<div class="cat-card-overlay">
+					<span class="cat-icon">WEC</span>
+					<span class="cat-title">World Endurance Championship</span>
+					<p class="cat-desc">Ferrari returned to top-level endurance racing in 2023 with the 499P — a stunning Hypercar that immediately won Le Mans on its debut year. A statement that Ferrari never left; it just waited for the right moment.</p>
+				</div>
+				<span class="cat-tag">Hypercar</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="racing-highlights">
+		<div class="section-header">
+			<div class="s-label">Season Highlights</div>
+			<h2>MOMENTS THAT DEFINED FERRARI</h2>
+		</div>
+		<div class="highlights-grid">
+			<div class="highlight-card big">
+				<img class="highlight-img" src="images/f1 ferrari.jpg" alt="Ferrari 499P Le Mans" onerror="this.src='https://images.unsplash.com/photo-1617814076668-82873d1ca8e1?w=800&q=80'">
+				<div class="highlight-overlay">
+					<span class="highlight-cat">Le Mans 2023</span>
+					<span class="highlight-title">Ferrari 499P Wins Le Mans On Debut</span>
+					<p class="highlight-desc">After a 58-year absence from the top class of Le Mans, Ferrari returned with the 499P and won outright on its very first attempt. Alessandro Pier Guidi, James Calado, and Antonio Giovinazzi crossed the line to trigger scenes of euphoria in the Ferrari garage. One of the greatest moments in motorsport history.</p>
+				</div>
+			</div>
+			<div class="highlight-card">
+				<img class="highlight-img" src="images/f1 ferrari.jpg" alt="Leclerc Monaco" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'">
+				<div class="highlight-overlay">
+					<span class="highlight-cat">Formula 1 · 2024</span>
+					<span class="highlight-title">Leclerc Wins His Home Race In Monaco</span>
+				</div>
+			</div>
+			<div class="highlight-card">
+				<img class="highlight-img" src="images/f1 ferrari.jpg" alt="Ferrari WEC 2024" onerror="this.src='https://images.unsplash.com/photo-1541348263662-e068662d82af?w=600&q=80'">
+				<div class="highlight-overlay">
+					<span class="highlight-cat">Le Mans 2024</span>
+					<span class="highlight-title">Ferrari Defends Le Mans Title With 499P</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="racing-lemans" id="lemans">
+		<div class="lemans-text">
+			<div class="s-label">Endurance Racing</div>
+			<h2>The <span>Le Mans</span><br>Legacy</h2>
+			<p>Ferrari's relationship with Le Mans is one of the most storied in motorsport. From Luigi Chinetti's victory in 1949 to the triumphant return of the 499P in 2023, the prancing horse has always belonged on the Circuit de la Sarthe.</p>
+			<p>The Ferrari 499P represents a new era — a bespoke Hypercar built to fight the world's best at the world's toughest race. In 2023, it won first time out. In 2024, it won again. The legend continues.</p>
+			<div class="lemans-wins">
+				<div class="lemans-win-stat"><span>9</span><span>Le Mans Wins</span></div>
+				<div class="lemans-win-stat"><span>1949</span><span>First Win</span></div>
+				<div class="lemans-win-stat"><span>499P</span><span>Current Car</span></div>
+			</div>
+		</div>
+		<div class="lemans-img">
+			<img src="images/pic06.jpg" alt="Ferrari Le Mans" onerror="this.src='https://images.unsplash.com/photo-1617814076668-82873d1ca8e1?w=800&q=80'">
+		</div>
+	</section>
+
+	<div id="footer">
+		<div class="container">
+			<div class="row">
+				<section class="col-4 col-12-mobile">
+					<header><h2 class="icon brands fa-twitter circled"><span class="label">Tweets</span></h2></header>
+					<ul class="divided">
+						<li><article class="tweet">Amet nullam fringilla nibh nulla convallis tique ante sociis accumsan.<span class="timestamp">5 minutes ago</span></article></li>
+						<li><article class="tweet">Hendrerit rutrum quisque.<span class="timestamp">30 minutes ago</span></article></li>
+						<li><article class="tweet">Curabitur donec nulla massa laoreet nibh. Lorem praesent montes.<span class="timestamp">3 hours ago</span></article></li>
+						<li><article class="tweet">Lacus natoque cras rhoncus curae dignissim ultricies. Convallis orci aliquet.<span class="timestamp">5 hours ago</span></article></li>
+					</ul>
+				</section>
+				<section class="col-4 col-12-mobile">
+					<header><h2 class="icon solid fa-file circled"><span class="label">Posts</span></h2></header>
+					<ul class="divided">
+						<li><article class="tweet">Just did 3 laps in a 296 GTB and I think I've been living life in 480p until now. 🏎️💨 #Ferrari<span class="timestamp">5 minutes ago</span></article></li>
+						<li><article class="tweet">Seeing Lewis Hamilton in Ferrari red on the podium hits different. Forza Ferrari! 🐎🇮🇹 #F12025<span class="timestamp">30 minutes ago</span></article></li>
+						<li><article class="tweet">Ferrari 499P defending Le Mans again. The Hypercar era belongs to the prancing horse. 🏁 #LeMans<span class="timestamp">3 hours ago</span></article></li>
+						<li><article class="tweet">Leclerc in Monaco was something out of a movie. His race, his track, his win. 🇲🇨❤️ #Ferrari<span class="timestamp">5 hours ago</span></article></li>
+					</ul>
+				</section>
+				<section class="col-4 col-12-mobile">
+					<header><h2 class="icon solid fa-camera circled"><span class="label">Photos</span></h2></header>
+					<div class="row gtr-25">
+						<div class="col-6"><a href="#" class="image fit"><img src="images/pic10.jpg" alt="" /></a></div>
+						<div class="col-6"><a href="#" class="image fit"><img src="images/pic11.jpg" alt="" /></a></div>
+						<div class="col-6"><a href="#" class="image fit"><img src="images/pic12.jpg" alt="" /></a></div>
+						<div class="col-6"><a href="#" class="image fit"><img src="images/pic13.jpg" alt="" /></a></div>
+						<div class="col-6"><a href="#" class="image fit"><img src="images/pic14.jpg" alt="" /></a></div>
+						<div class="col-6"><a href="#" class="image fit"><img src="images/pic15.jpg" alt="" /></a></div>
+					</div>
+				</section>
+			</div>
+			<hr />
+			<div class="row">
+				<div class="col-12">
+					<section class="contact">
+						<header><h3>Nisl turpis nascetur interdum?</h3></header>
+						<p>Urna nisl non quis interdum mus ornare ridiculus egestas ridiculus lobortis vivamus tempor aliquet.</p>
+						<ul class="icons">
+							<li><a href="https://x.com/ferrari" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+							<li><a href="https://www.instagram.com/ferrari" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+							<li><a href="https://www.facebook.com/Ferrari" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+							<li><a href="https://www.google.com/search?q=https://www.pinterest.com/ferrari/" class="icon brands fa-pinterest"><span class="label">Pinterest</span></a></li>
+							<li><a href="https://www.tiktok.com/@ferrari" class="icon brands fa-dribbble"><span class="label">TikTok</span></a></li>
+							<li><a href="https://www.linkedin.com/company/ferrari" class="icon brands fa-linkedin-in"><span class="label">Linkedin</span></a></li>
+						</ul>
+					</section>
+					<div class="copyright">
+						<ul class="menu">
+							<li>&copy; Untitled. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.dropotron.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/jquery.scrollex.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
